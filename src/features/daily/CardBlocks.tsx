@@ -1,5 +1,8 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, lazy, Suspense, type ReactNode } from "react";
 import type { Block } from "./cards";
+
+// Animated study diagrams live in their own chunk, loaded only when a note uses one.
+const Diagram = lazy(() => import("@/features/study/diagrams").then((m) => ({ default: m.Diagram })));
 
 /** Renders **bold**, *italic* and `code` inside card text. No nesting. */
 export function Inline({ text }: { text: string }) {
@@ -182,6 +185,13 @@ export function CardBlocks({ blocks, variant = "card" }: { blocks: Block[]; vari
             );
             break;
           }
+          case "diagram":
+            node = (
+              <Suspense fallback={<div className="h-48 animate-pulse rounded-lg bg-surface-2" />}>
+                <Diagram name={b.name} caption={b.caption} />
+              </Suspense>
+            );
+            break;
           case "example":
             node = (
               <div className="rounded-lg border border-border bg-background p-3.5">

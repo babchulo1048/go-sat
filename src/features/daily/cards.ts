@@ -23,7 +23,9 @@ export type Block =
   | { kind: "formula"; text: string; note?: string }
   | { kind: "table"; head: string[]; rows: string[][] }
   | { kind: "callout"; tone: "idea" | "warn" | "book"; title?: string; text: string }
-  | { kind: "example"; title: string; steps: string[]; answer: string };
+  | { kind: "example"; title: string; steps: string[]; answer: string }
+  // Animated drawing, by name — see src/features/study/diagrams.tsx.
+  | { kind: "diagram"; name: string; caption?: string };
 
 export interface TeachingCard {
   minutes: number;
