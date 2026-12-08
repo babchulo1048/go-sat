@@ -102,7 +102,7 @@ export function ChapterPage() {
   );
 }
 
-function SectionCard({
+export function SectionCard({
   section: s,
   index,
   understood,
