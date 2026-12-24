@@ -153,6 +153,7 @@ export async function scoreAttempt(attemptId: string): Promise<AttemptScore> {
 
   const scaledBySection: AttemptScore["scaledBySection"] = {};
   for (const section of Object.keys(rawBySection) as Section[]) {
+    if (section !== "rw" && section !== "math") continue; // no SAT scale for school quizzes
     scaledBySection[section] = await rawToScaled(section, rawBySection[section]!.correct);
   }
 

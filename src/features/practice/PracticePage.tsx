@@ -289,6 +289,7 @@ function Filters({
   onDomain: (d: string) => void;
 }) {
   const visibleDomains = domains
+    .filter((d) => d.section === "rw" || d.section === "math")
     .filter((d) => section === "all" || d.section === section)
     .sort((a, b) => a.sort_order - b.sort_order);
 

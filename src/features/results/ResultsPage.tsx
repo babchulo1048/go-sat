@@ -250,8 +250,8 @@ export function ResultsPage() {
       </section>
 
       <Button asChild variant="outline" className="h-11 w-full">
-        <Link to="/practice">
-          Back to practice
+        <Link to={test?.test_type === "school" ? "/study" : "/practice"}>
+          {test?.test_type === "school" ? "Back to Study" : "Back to practice"}
           <ChevronRight className="ml-1 size-4" aria-hidden />
         </Link>
       </Button>

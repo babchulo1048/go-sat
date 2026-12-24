@@ -16,7 +16,7 @@ const DIRTY: Dirty = 1;
 export async function getTests(): Promise<Test[]> {
   const tests = await db.tests.toArray();
   return tests
-    .filter((t) => t.is_published)
+    .filter((t) => t.is_published && t.test_type !== "school") // school quizzes live in Study
     .sort((a, b) => a.sort_order - b.sort_order || a.title.localeCompare(b.title));
 }
 

@@ -4,9 +4,11 @@
  * the local cache is a faithful mirror, not a different model.
  */
 
-export type Section = "rw" | "math";
-export type TestType = "full_mock" | "section_mock" | "drill";
-export type SectionScope = "both" | "rw" | "math";
+/** "chem" is a school subject quiz part, not an SAT section — see isSchoolSection. */
+export type Section = "rw" | "math" | "chem";
+export type TestType = "full_mock" | "section_mock" | "drill" | "school";
+/** For school quizzes the scope is the Study subject id, e.g. "chemistry". */
+export type SectionScope = "both" | "rw" | "math" | "chemistry";
 export type Difficulty = "easy" | "medium" | "hard";
 export type TestDifficulty = Difficulty | "mixed";
 export type QuestionType = "mc" | "spr";
@@ -184,9 +186,14 @@ export const ERROR_CATEGORY_BY_ID = new Map<ErrorCategoryId, ErrorCategory>(
 export const BENCHMARK_SECONDS: Record<Section, number> = {
   rw: 71, // 64 min / 54 questions
   math: 95, // 70 min / 44 questions
+  chem: 100, // school quizzes: 25 min / 15 questions
 };
+
+/** School-subject quiz parts: kept out of SAT stats, given a calculator. */
+export const isSchoolSection = (s: Section): boolean => s === "chem";
 
 export const SECTION_LABEL: Record<Section, string> = {
   rw: "Reading and Writing",
   math: "Math",
+  chem: "Chemistry",
 };
