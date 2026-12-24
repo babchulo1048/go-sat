@@ -358,7 +358,7 @@ export function TestRunner() {
           </div>
 
           {/* Like Bluebook: the calculator lives in the top bar on every Math question. */}
-          {part.section === "math" && (
+          {(part.section === "math" || part.section === "chem") && (
             <button
               onClick={() => {
                 setCalcOpen((o) => !o);
@@ -416,7 +416,7 @@ export function TestRunner() {
       </header>
 
       {/* ---------------------------------------------------- question */}
-      {part.section === "math" && showCalcHint && !calcOpen && (
+      {(part.section === "math" || part.section === "chem") && showCalcHint && !calcOpen && (
         <div className="mx-auto mt-3 flex w-full max-w-3xl items-center gap-2 px-4">
           <p className="flex-1 rounded-lg bg-brand-soft px-3 py-2 text-xs text-brand">
             Tap <strong>Calculator</strong> at the top for Desmos — the same graphing calculator
@@ -482,7 +482,7 @@ export function TestRunner() {
         </div>
       </div>
 
-      {part.section === "math" && (
+      {(part.section === "math" || part.section === "chem") && (
         <CalculatorPanel open={calcOpen} onClose={() => setCalcOpen(false)} />
       )}
 

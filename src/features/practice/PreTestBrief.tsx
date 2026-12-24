@@ -54,11 +54,11 @@ export function PreTestBrief() {
   return (
     <div className="space-y-6">
       <Link
-        to="/practice"
+        to={test.test_type === "school" ? "/study" : "/practice"}
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden />
-        Practice
+        {test.test_type === "school" ? "Study" : "Practice"}
       </Link>
 
       <header className="space-y-1.5">

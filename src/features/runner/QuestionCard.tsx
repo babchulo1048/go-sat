@@ -2,6 +2,7 @@ import { Flag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import type { Question } from "@/types/db";
+import { toNumber } from "@/lib/answerCheck";
 
 /**
  * The screen she spends ~80% of her time on. Deliberately sparse: passage,
@@ -22,6 +23,9 @@ export function QuestionCard({
   onSelect: (value: string) => void;
   onToggleFlag: () => void;
 }) {
+  // A word answer (fill in the blank) gets a different hint from a number answer.
+  const wordAnswer = question.question_type === "spr" && toNumber(question.correct_answer) === null;
+
   return (
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-3">
@@ -107,12 +111,13 @@ export function QuestionCard({
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            placeholder="e.g. 17, 2.6 or 13/5"
+            placeholder={wordAnswer ? "Type your answer" : "e.g. 17, 2.6 or 13/5"}
             className="h-14 text-lg tnum"
           />
           <p className="text-xs text-muted-foreground">
-            Fractions and decimals are both accepted — 13/5 and 2.6 count as the same
-            answer. Don't enter units or symbols.
+            {wordAnswer
+              ? "Type the word or short phrase. Capitals don't matter; spelling does."
+              : "Fractions and decimals are both accepted — 13/5 and 2.6 count as the same answer. Very small or large numbers can be typed as 3.3e-19 or 3.3×10^-19. Don't enter units or symbols."}
           </p>
         </div>
       )}

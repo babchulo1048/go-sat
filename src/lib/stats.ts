@@ -1,6 +1,6 @@
 import { db, type LocalAnswer, type LocalAttempt } from "@/lib/db";
 import { dayKey } from "@/lib/format";
-import type { Domain, ErrorCategoryId, Question, Section, TestPart } from "@/types/db";
+import { isSchoolSection, type Domain, type ErrorCategoryId, type Question, type Section, type TestPart } from "@/types/db";
 
 /**
  * Aggregations for Home and Progress. Everything reads from IndexedDB so the
@@ -15,8 +15,14 @@ export interface EnrichedAnswer {
   answeredAt: number;
 }
 
-/** Join answers to their question, part and section once, then reuse. */
-export async function loadEnrichedAnswers(): Promise<EnrichedAnswer[]> {
+/**
+ * Join answers to their question, part and section once, then reuse.
+ * School-subject quizzes are left out unless asked for, so Home, Progress and
+ * the mistake log stay about the SAT.
+ */
+export async function loadEnrichedAnswers(
+  { includeSchool = false }: { includeSchool?: boolean } = {},
+): Promise<EnrichedAnswer[]> {
   const [answers, questions, parts] = await Promise.all([
     db.answers.toArray(),
     db.questions.toArray(),
@@ -34,6 +40,7 @@ export async function loadEnrichedAnswers(): Promise<EnrichedAnswer[]> {
     if (!q) continue;
     const section = sectionByPart.get(q.part_id);
     if (!section) continue;
+    if (!includeSchool && isSchoolSection(section)) continue;
     out.push({
       answer: a,
       question: q,

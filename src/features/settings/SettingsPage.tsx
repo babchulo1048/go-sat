@@ -67,7 +67,7 @@ export function SettingsPage() {
   };
 
   const exportCsv = async () => {
-    const rows = await loadEnrichedAnswers();
+    const rows = await loadEnrichedAnswers({ includeSchool: true });
     const wrong = rows.filter((r) => !r.answer.is_correct);
     const domains = await db.domains.toArray();
     const domainName = new Map(domains.map((d) => [d.id, d.name]));
