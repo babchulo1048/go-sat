@@ -19,7 +19,7 @@ import * as CHEM_G11_U2_TEST from "./subjects/chemistry-g11-u2-testprep.mjs";
 import * as CHEM_G11_FINAL from "./subjects/chemistry-g11-final-prep.mjs";
 import * as MATH_G11_FINAL from "./subjects/maths-g11-final-prep.mjs";
 import { CHEM_DOMAINS, CHEM_QUIZZES } from "./school/chemistry-quizzes.mjs";
-import { MATH_DOMAINS, MATH_QUIZZES } from "./school/maths-quizzes.mjs";
+import { MATH_DOMAINS, MATH_QUIZZES, RETIRED_SLUGS as MATH_RETIRED_SLUGS, RETIRED_DOMAINS as MATH_RETIRED_DOMAINS } from "./school/maths-quizzes.mjs";
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "seed");
 mkdirSync(OUT, { recursive: true });
@@ -376,11 +376,22 @@ const SCHOOL = [
     section: "smath",
     domains: MATH_DOMAINS,
     quizzes: MATH_QUIZZES,
+    retiredSlugs: MATH_RETIRED_SLUGS,
+    retiredDomains: MATH_RETIRED_DOMAINS,
     description: "No calculator — paper and pen, like the real exam. Type only the final number; fractions like 3/4 are fine. Matrices are written row by row: [1 2 ; 3 4]. After you finish, review every explanation.",
   },
 ];
 for (const sub of SCHOOL) {
   let s = sub.header;
+  // Retired quizzes: delete them (parts and questions cascade) unless she has
+  // an attempt on one — then only unpublish it, so her history stays intact.
+  if (sub.retiredSlugs?.length) {
+    const slugs = sub.retiredSlugs.map(q).join(", ");
+    s += `delete from public.tests t where t.slug in (${slugs}) and not exists (select 1 from public.attempts a where a.test_id = t.id);\n`;
+    s += `update public.tests set is_published = false where slug in (${slugs});\n`;
+  }
+  for (const id of sub.retiredDomains ?? [])
+    s += `delete from public.domains d where d.id = ${q(id)} and not exists (select 1 from public.questions x where x.domain_id = d.id) and not exists (select 1 from public.tests t where t.focus_domain_id = d.id);\n`;
   for (const d of sub.domains)
     s += `insert into public.domains (id, section, name, weight_pct, sort_order) values (${q(d.id)}, ${q(d.section)}, ${q(d.name)}, ${d.weight}, ${d.order}) on conflict (id) do update set name = excluded.name, section = excluded.section;\n`;
   for (const z of sub.quizzes) {

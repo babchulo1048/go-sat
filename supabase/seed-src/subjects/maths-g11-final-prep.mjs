@@ -1,6 +1,7 @@
 // Mathematics final-exam prep, week 1 (Dec 2026): watch, then test yourself.
 // Same plan as chemistry-g11-final-prep.mjs: short videos per unit, then the
-// unit quizzes and the final practice exam (school/maths-quizzes.mjs). Her
+// unit quizzes and the final practice exam (school/maths-quizzes.mjs).
+// Her maths final covers Units 2–5 (changed from 1–3 on 25 Dec 2026). Her
 // results decide what the notes for the next two weeks focus on.
 //
 // Textbook: Grade 11 Mathematics, new curriculum (MoE 2023). Pages are the
@@ -24,9 +25,9 @@ const QUIZ_NOTE =
 const finalPrep = {
   id: "math-g11-final-prep",
   subject_id: "mathematics",
-  unit: "Final exam · Units 1–3",
+  unit: "Final exam · Units 2–5",
   title: "Final exam prep — week 1: watch, then test yourself",
-  source: "Textbook Units 1–3 (pages 1–206)",
+  source: "Textbook Units 2–5 (pages 83–312)",
   exam_date: null,
   sort_order: -1,
   intro:
@@ -35,17 +36,18 @@ const finalPrep = {
     {
       id: "math-fp-1-plan",
       title: "The plan for this week",
-      book_ref: "Units 1–3",
-      big_idea: "One unit a day: videos first, then the quiz. The final practice exam on the last day.",
+      book_ref: "Units 2–5",
+      big_idea: "Your exam covers Units 2–5. One unit a day: videos first, then the quiz. The final practice exam on the last day.",
       body: [
         {
           kind: "table",
           head: ["Day", "Do", "Time"],
           rows: [
-            ["1", "Unit 1 videos (Section 2), then the **Unit 1 quiz**", "about 1 h"],
-            ["2", "Unit 2 videos (Section 3), then the **Unit 2 quiz**", "about 1 h"],
-            ["3", "Unit 3 videos (Section 4), then the **Unit 3 quiz**", "about 1 h"],
-            ["4", "The **final practice exam** — all three units", "about 1 h 15"],
+            ["1", "Unit 2 videos, then the **Unit 2 quiz**", "about 1 h"],
+            ["2", "Unit 3 videos, then the **Unit 3 quiz**", "about 1 h"],
+            ["3", "Unit 4 videos, then the **Unit 4 quiz**", "about 1 h"],
+            ["4", "Unit 5 videos, then the **Unit 5 quiz**", "about 1 h"],
+            ["5", "The **final practice exam** — all four units", "about 1 h 20"],
           ],
         },
         { kind: "callout", tone: "idea", title: "Where the quizzes are", text: QUIZ_NOTE },
@@ -67,38 +69,6 @@ const finalPrep = {
       ],
       checks: [],
       videos: [],
-    },
-    {
-      id: "math-fp-2-unit1",
-      title: "Unit 1 — Relations and functions",
-      book_ref: "Unit 1 · pages 1–82",
-      big_idea: "A function is a machine with one output for each input. Learn the special machines (power, |x|, sgn x, ⌊x⌋), how to chain them (g∘f) and how to run them backwards (f⁻¹).",
-      body: [
-        {
-          kind: "bullets",
-          items: [
-            "**1.1–1.2** Relations, Dom(R) and Ran(R), and the inverse relation R⁻¹ (swap every pair; reflect in y = x).",
-            "**1.3** Types of functions: power functions xʳ, the absolute value |x|, the signum sgn x, and the greatest integer ⌊x⌋.",
-            "**1.4** Composition: (g∘f)(x) = g(f(x)) — f first, then g.",
-            "**1.5** Inverse functions: swap x and y, solve for y. Check with f(f⁻¹(x)) = x.",
-            "**1.6** Applications: cost, profit and economy models.",
-          ],
-        },
-        {
-          kind: "callout",
-          tone: "book",
-          title: "Look in your book",
-          text: "**pp. 29–43** — the ten domain/range cases for power functions (most likely exam table). **pp. 58–64** — ⌊x⌋ and equations like ⌊x + 3⌋ = 10. **pp. 64–75** — composition and inverses. Two slips in the **Summary on p. 80**: item 10 should say f(x) = ⌊x⌋, and item 11 has f∘g and g∘f the wrong way round — trust Definition 1.9: (g∘f)(x) = g(f(x)).",
-        },
-        { kind: "callout", tone: "idea", title: "Then", text: "Take the **Unit 1 quiz**. " + QUIZ_NOTE },
-      ],
-      checks: [],
-      videos: [
-        yt("ZFPkQkURSxk", "Composite Functions", "The Organic Chemistry Tutor", 5),
-        yt("-l7U3dEAGa4", "How to Find the Inverse of a Function", "NancyPi", 5),
-        yt("f0Ne5HIqnmI", "Greatest Integer Function", "Khan Academy India", 5),
-        yt("7jrXMZpqewc", "Signum function", "Khan Academy India", 3),
-      ],
     },
     {
       id: "math-fp-3-unit2",
@@ -164,10 +134,73 @@ const finalPrep = {
       ],
     },
     {
+      id: "math-fp-6-unit4",
+      title: "Unit 4 — Determinants",
+      book_ref: "Unit 4 · pages 207–250",
+      big_idea: "One number that tells you everything about a square matrix: if it is 0, the matrix has no inverse. It also gives you inverses (adjoint), solves systems (Cramer) and finds areas.",
+      body: [
+        {
+          kind: "bullets",
+          items: [
+            "**4.1–4.3** 2 × 2: ad − bc. Minors Mᵢⱼ and cofactors Cᵢⱼ = (−1)^(i+j) Mᵢⱼ. 3 × 3: expand along any row — pick the row with the most zeros.",
+            "**4.4** Properties: triangular → product of the diagonal; swap rows → sign flips; |kA| = kⁿ|A|; det(AB) = det A · det B; det Aᵗ = det A; det A⁻¹ = 1/det A.",
+            "**4.5** Inverse: A⁻¹ = (1/|A|) Adj(A), where Adj(A) is the transpose of the cofactor matrix. det A = 0 → no inverse.",
+            "**4.6** Cramer’s rule: x = Dₓ/D, y = D_y/D, z = D_z/D. If D = 0, use elimination instead.",
+            "**4.7** Area of a triangle = ½|det| with a column of 1s; collinear points → det = 0.",
+          ],
+        },
+        {
+          kind: "callout",
+          tone: "book",
+          title: "Look in your book",
+          text: "**pp. 217–218** — expanding along a row and the + − sign pattern. **pp. 223–228** — the properties, including Example 6 (det(2ABᵗ)). **pp. 230–234** — the adjoint and the 3 × 3 inverse. **pp. 237–238 and 244–246** — Cramer for 3 variables, area and collinearity. Careful: in this book **Aᵢⱼ means the crossed-out submatrix**, not the cofactor — the cofactor is **Cᵢⱼ**.",
+        },
+        { kind: "callout", tone: "idea", title: "Then", text: "Take the **Unit 4 quiz**. " + QUIZ_NOTE },
+      ],
+      checks: [],
+      videos: [
+        yt("KMKd993vG9Q", "Matrices — Minors and Cofactors", "Don't Memorise", 4),
+        yt("ZMuWKZya2E0", "Determinant of a 3x3 Matrix Using Cofactor Expansion", "Engineer4Free", 7),
+        yt("72UbJDJEm50", "Inverse of a 3x3 Matrix Using the Adjoint Method", "codemaths", 6),
+        yt("fir9bSMloJg", "Cramer's Rule — 3x3 System Fully Worked Example", "The Complete Guide to Everything", 4),
+      ],
+    },
+    {
+      id: "math-fp-7-unit5",
+      title: "Unit 5 — Vectors",
+      book_ref: "Unit 5 · pages 251–312",
+      big_idea: "An arrow with a size and a direction. The dot product tells you the angle (0 → perpendicular); the cross product gives a perpendicular vector whose length is an area.",
+      body: [
+        {
+          kind: "bullets",
+          items: [
+            "**5.1–5.2** Scalars vs vectors, components PQ→ = (x₂ − x₁, y₂ − y₁), adding, scalar multiples, i j form, length |u| and unit vector û = u/|u|, parallel vectors (u = kv).",
+            "**5.3** Dot product u · v = |u||v| cos θ = u₁v₁ + u₂v₂ (+ u₃v₃). Cross product u × v by the i j k determinant; |u × v| = area of the parallelogram.",
+            "**5.4** Angles, work W = F · d, triangle area ½|PQ→ × PR→|, torque.",
+            "**5.5** Lines (vector and parametric form), circles, tangent lines.",
+          ],
+        },
+        {
+          kind: "callout",
+          tone: "book",
+          title: "Look in your book",
+          text: "**pp. 269–272** — length, unit and parallel vectors. **pp. 275–280** — the dot product notes and Example 5. **pp. 287–295** — the cross product, areas, work and torque. **pp. 296–305** — lines, circles and tangents. Book slip: **Review question 10 (p. 312)** — neither point is actually on that circle, so skip it.",
+        },
+        { kind: "callout", tone: "idea", title: "Then", text: "Take the **Unit 5 quiz**. " + QUIZ_NOTE },
+      ],
+      checks: [],
+      videos: [
+        yt("KBSCMTYaH1s", "Introduction to Vectors and Their Operations", "Professor Dave Explains", 10),
+        yt("f5DHYCKyVRo", "How To Find The Unit Vector", "The Organic Chemistry Tutor", 5),
+        yt("0iNrGpwZwog", "The Vector Dot Product", "Professor Dave Explains", 7),
+        yt("gPnWm-IXoAY", "The Vector Cross Product", "Professor Dave Explains", 7),
+      ],
+    },
+    {
       id: "math-fp-5-final",
       title: "The final practice exam",
-      book_ref: "Units 1–3",
-      big_idea: "30 questions from all three units in 60 minutes — the closest thing to the real final.",
+      book_ref: "Units 2–5",
+      big_idea: "32 questions from Units 2–5 in 64 minutes — the closest thing to the real final.",
       body: [
         {
           kind: "steps",
