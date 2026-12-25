@@ -63,8 +63,11 @@ export function checkAnswer(question: Question, selected: string | null): boolea
   const relTol = tolEntry ? Number(tolEntry.slice(TOL_PREFIX.length)) || 1e-3 : 1e-3;
   const candidates = [question.correct_answer, ...extra.filter((c) => !c.startsWith(TOL_PREFIX))];
 
+  // Text matching is only for word answers. Numbers go through toNumber, because
+  // normaliseText drops "-" and "." — "3" would otherwise match "-3", and
+  // "1.200" would match "1,200".
   const given = normaliseText(selected);
-  if (candidates.some((c) => normaliseText(c) === given)) return true;
+  if (candidates.some((c) => toNumber(c) === null && normaliseText(c) === given)) return true;
 
   const givenNum = toNumber(selected);
   if (givenNum === null) return false;

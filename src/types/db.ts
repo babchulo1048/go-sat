@@ -4,11 +4,15 @@
  * the local cache is a faithful mirror, not a different model.
  */
 
-/** "chem" is a school subject quiz part, not an SAT section — see isSchoolSection. */
-export type Section = "rw" | "math" | "chem";
+/**
+ * "chem" and "smath" are school-subject quiz parts, not SAT sections — see
+ * isSchoolSection. "smath" (school maths) is deliberately not "math", so her
+ * school maths results never mix with her SAT Math stats.
+ */
+export type Section = "rw" | "math" | "chem" | "smath";
 export type TestType = "full_mock" | "section_mock" | "drill" | "school";
 /** For school quizzes the scope is the Study subject id, e.g. "chemistry". */
-export type SectionScope = "both" | "rw" | "math" | "chemistry";
+export type SectionScope = "both" | "rw" | "math" | "chemistry" | "mathematics";
 export type Difficulty = "easy" | "medium" | "hard";
 export type TestDifficulty = Difficulty | "mixed";
 export type QuestionType = "mc" | "spr";
@@ -187,13 +191,15 @@ export const BENCHMARK_SECONDS: Record<Section, number> = {
   rw: 71, // 64 min / 54 questions
   math: 95, // 70 min / 44 questions
   chem: 100, // school quizzes: 25 min / 15 questions
+  smath: 120, // school maths: 30 min / 15 questions
 };
 
-/** School-subject quiz parts: kept out of SAT stats, given a calculator. */
-export const isSchoolSection = (s: Section): boolean => s === "chem";
+/** School-subject quiz parts: kept out of SAT stats. Chemistry gets the calculator; school maths does not (her exam is on paper). */
+export const isSchoolSection = (s: Section): boolean => s === "chem" || s === "smath";
 
 export const SECTION_LABEL: Record<Section, string> = {
   rw: "Reading and Writing",
   math: "Math",
   chem: "Chemistry",
+  smath: "Mathematics",
 };
