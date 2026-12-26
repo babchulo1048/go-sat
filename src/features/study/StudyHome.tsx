@@ -36,6 +36,7 @@ export function StudyHome() {
     // School quizzes: same engine as SAT tests, listed here instead of Practice.
     const quizzes = await Promise.all(
       tests
+        .filter((t) => t.is_published) // retired quizzes she already attempted stay in the db, hidden
         .sort((a, b) => a.sort_order - b.sort_order)
         .map(async (test) => {
           const own = parts.filter((p) => p.test_id === test.id);

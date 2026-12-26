@@ -1,8 +1,8 @@
 // Grade 11 Mathematics (new curriculum) — final-exam diagnostic quizzes (Dec 2026).
 //
-// Units 1–3 of her textbook: Relations and functions, Rational expressions and
-// rational functions, Matrices. Three unit quizzes (15 questions, 30 min) and
-// one final (30 questions, 60 min). Same quiz engine as the SAT tests, but a
+// Units 2–5 of her textbook (her final covers 2–5): Rational expressions and
+// functions, Matrices, Determinants, Vectors. Four unit quizzes (15 questions,
+// 30 min) and one final (32 questions, 8 per unit, 64 min). Same quiz engine as the SAT tests, but a
 // school subject: test_type "school", part section "smath" (NOT "math", so
 // nothing here touches her SAT Math stats). No calculator: her exam is on paper.
 //
@@ -15,64 +15,15 @@
 // before seeding. Explanations never cite choice letters: keys are shuffled.
 
 export const MATH_DOMAINS = [
-  { id: "smath_u1", section: "smath", name: "Unit 1 · Relations and functions", weight: 33, order: 111 },
-  { id: "smath_u2", section: "smath", name: "Unit 2 · Rational expressions and functions", weight: 33, order: 112 },
-  { id: "smath_u3", section: "smath", name: "Unit 3 · Matrices", weight: 34, order: 113 },
+  { id: "smath_u2", section: "smath", name: "Unit 2 · Rational expressions and functions", weight: 25, order: 112 },
+  { id: "smath_u3", section: "smath", name: "Unit 3 · Matrices", weight: 25, order: 113 },
+  { id: "smath_u4", section: "smath", name: "Unit 4 · Determinants", weight: 25, order: 114 },
+  { id: "smath_u5", section: "smath", name: "Unit 5 · Vectors", weight: 25, order: 115 },
 ];
 
 const MC = "Choose the best answer.";
 const BLANK = "Fill in the blank with one word.";
 const NUM = "Work it out on paper, then type only the final number (fractions like 3/4 are fine).";
-
-/* ============================================================= UNIT 1 */
-
-const U1 = [
-  { d: "smath_u1", diff: "easy", type: "mc", prompt: `${MC} What is the range of the relation R = {(1, 0), (2, 2), (3, 2), (4, 5)}?`,
-    choices: ["{0, 2, 5}", "{1, 2, 3, 4}", "{0, 1, 2, 3, 4, 5}", "{2}"], ans: "A",
-    exp: "The range Ran(R) is the set of all second components: 0, 2, 2, 5. A set lists each element once, so Ran(R) = {0, 2, 5}. {1, 2, 3, 4} is the domain (the first components)." },
-  { d: "smath_u1", diff: "easy", type: "mc", prompt: `${MC} Which relation is NOT a function?`,
-    choices: ["{(6, 1), (7, 3), (0, 2), (6, 4)}", "{(1, 2), (2, 2), (3, 2)}", "{(−1, 1), (0, 0), (1, 1)}", "{(2, 5), (3, 6), (4, 7)}"], ans: "A",
-    exp: "In a function every first component is paired with exactly ONE second component. Here 6 is paired with both 1 and 4, so it is not a function. Repeating a second component, like (1, 2), (2, 2), (3, 2), is allowed." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} What are the domain and range of the power function f(x) = x^(2/3)?`,
-    choices: ["Dom = ℝ, Ran = [0, ∞)", "Dom = [0, ∞), Ran = [0, ∞)", "Dom = ℝ, Ran = ℝ", "Dom = (0, ∞), Ran = (0, ∞)"], ans: "A",
-    exp: "x^(2/3) = (∛x)². The cube root works for every real x (odd root), so Dom = ℝ. Squaring makes the result never negative, so Ran = [0, ∞). This is the book’s case m even, n odd." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} What are the domain and range of f(x) = x^(−1/2)?`,
-    choices: ["Dom = (0, ∞), Ran = (0, ∞)", "Dom = [0, ∞), Ran = [0, ∞)", "Dom = ℝ \\ {0}, Ran = ℝ \\ {0}", "Dom = ℝ, Ran = (0, ∞)"], ans: "A",
-    exp: "x^(−1/2) = 1/√x. The square root needs x ≥ 0, and the denominator cannot be 0, so x > 0: Dom = (0, ∞). 1/√x is always positive and can be any positive number, so Ran = (0, ∞)." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} What is the range of f(x) = 2 − 3 sgn x?`,
-    choices: ["{−1, 2, 5}", "{−3, 0, 3}", "{−1, 0, 1}", "{1, 2, 3}"], ans: "A",
-    exp: "sgn x only takes the values 1, 0 and −1. So f(x) = 2 − 3(1) = −1, 2 − 3(0) = 2, or 2 − 3(−1) = 5. Ran = {−1, 2, 5}." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} What is the solution set of ⌊x + 3⌋ = 10?`,
-    choices: ["[7, 8)", "(7, 8]", "[7, 8]", "{7}"], ans: "A",
-    exp: "⌊y⌋ = m means m ≤ y < m + 1. So 10 ≤ x + 3 < 11, which gives 7 ≤ x < 8, the interval [7, 8). 8 itself is excluded, because ⌊8 + 3⌋ = 11." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} If f(x) = x + 1 and g(x) = x² − 2, what is (g∘f)(x)?`,
-    choices: ["x² + 2x − 1", "x² − 1", "x² + 1", "x² + 2x + 1"], ans: "A",
-    exp: "(g∘f)(x) = g(f(x)): apply f first, then g. g(x + 1) = (x + 1)² − 2 = x² + 2x + 1 − 2 = x² + 2x − 1. Doing it the other way round, f(g(x)) = x² − 1, is f∘g, a different function." },
-  { d: "smath_u1", diff: "hard", type: "mc", prompt: `${MC} What is the inverse of h(x) = (2x + 3)/(4x − 5)?`,
-    choices: ["h⁻¹(x) = (5x + 3)/(4x − 2)", "h⁻¹(x) = (4x − 5)/(2x + 3)", "h⁻¹(x) = (5x − 3)/(4x + 2)", "h⁻¹(x) = (2x + 3)/(4x + 5)"], ans: "A",
-    exp: "Swap x and y: x = (2y + 3)/(4y − 5). Multiply out: 4xy − 5x = 2y + 3. Collect the y terms: 4xy − 2y = 5x + 3, so y(4x − 2) = 5x + 3 and y = (5x + 3)/(4x − 2). The reciprocal (4x − 5)/(2x + 3) is NOT the inverse." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} Which pair of functions are inverses of each other?`,
-    choices: ["f(x) = x − 1 and g(x) = x + 1", "f(x) = 2x − 3 and g(x) = 3 − 2x", "f(x) = 2x − 5 and g(x) = −2x + 5", "f(x) = 3x and g(x) = −3x"], ans: "A",
-    exp: "Test by composition: g is the inverse of f when f(g(x)) = x and g(f(x)) = x. (x + 1) − 1 = x and (x − 1) + 1 = x, so they are inverses. For 2x − 3 and 3 − 2x: 2(3 − 2x) − 3 = 3 − 4x ≠ x." },
-  { d: "smath_u1", diff: "easy", type: "mc", prompt: `${MC} The graph of f⁻¹ is the reflection of the graph of f in which line?`,
-    choices: ["y = x", "the x-axis", "the y-axis", "y = −x"], ans: "A",
-    exp: "Inverting swaps every point (a, b) to (b, a), and that is exactly a reflection in the line y = x." },
-  { d: "smath_u1", diff: "easy", type: "spr", prompt: `${BLANK} A graph is a function if no vertical line meets it more than once. This is called the ______ line test.`,
-    ans: "vertical", alt: [],
-    exp: "The vertical line test. If a vertical line hits the graph twice, one x has two y-values, so it is not a function. A circle fails; a parabola y = x² passes." },
-  { d: "smath_u1", diff: "easy", type: "spr", prompt: `${BLANK} The function that gives 1 for x > 0, 0 for x = 0 and −1 for x < 0 is called the ______ function (written sgn x).`,
-    ans: "signum", alt: ["sign", "sgn"],
-    exp: "The signum function, sgn x. It only tells you the sign of x, so its range is {−1, 0, 1}." },
-  { d: "smath_u1", diff: "medium", type: "spr", prompt: `Find ⌊−12.4⌋ + ⌊10.7⌋.\n\n${NUM}`,
-    ans: "-3", alt: [],
-    exp: "⌊x⌋ is the greatest integer that is less than or equal to x. ⌊10.7⌋ = 10. For negatives go DOWN: −13 ≤ −12.4 < −12, so ⌊−12.4⌋ = −13 (not −12). The sum is −13 + 10 = −3." },
-  { d: "smath_u1", diff: "medium", type: "spr", prompt: `If f(x) = √x and g(x) = 2x − 5, find (g∘f)(16).\n\n${NUM}`,
-    ans: "3", alt: [],
-    exp: "Work from the inside: f(16) = √16 = 4. Then g(4) = 2(4) − 5 = 3." },
-  { d: "smath_u1", diff: "medium", type: "spr", prompt: `If f(x) = 3x − 2, find f⁻¹(10).\n\n${NUM}`,
-    ans: "4", alt: [],
-    exp: "Inverse: x = 3y − 2 gives y = (x + 2)/3, so f⁻¹(10) = 12/3 = 4. Shortcut: f⁻¹(10) is the input that f sends to 10, and 3x − 2 = 10 gives x = 4." },
-];
 
 /* ============================================================= UNIT 2 */
 
@@ -176,40 +127,109 @@ const U3 = [
     exp: "Augmented matrix [1 1 1 | 1 ; 0 1 1 | 3 ; 1 −2 1 | −5]. R₃ → R₃ − R₁: [0 −3 0 | −6]. So −3y = −6 and y = 2. Then from row 2, z = 3 − 2 = 1, and from row 1, x = 1 − 2 − 1 = −2. Solution (−2, 2, 1)." },
 ];
 
+/* ============================================================= UNIT 4 */
+
+const U4 = [
+  { d: "smath_u4", diff: "easy", type: "mc", prompt: `${MC} In the book’s notation, Mᵢⱼ is the minor of aᵢⱼ. What is the cofactor Cᵢⱼ?`,
+    choices: ["(−1)^(i+j) Mᵢⱼ", "Mᵢⱼ", "−Mᵢⱼ", "(−1)^(i·j) Mᵢⱼ"], ans: "A",
+    exp: "Cᵢⱼ = (−1)^(i+j) Mᵢⱼ. The sign follows the checkerboard + − + / − + − / + − +: when i + j is even the cofactor equals the minor, and when it is odd you change the sign." },
+  { d: "smath_u4", diff: "easy", type: "mc", prompt: `${MC} B is made from A by swapping two rows. How is det B related to det A?`,
+    choices: ["det B = −det A", "det B = det A", "det B = 0", "det B = 2 det A"], ans: "A",
+    exp: "Theorem 4.3: swapping two rows changes the sign of the determinant. Multiplying a row by k multiplies the determinant by k. Adding a multiple of one row to another does not change it." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} A is a 3 × 3 matrix with det A = 2. What is det(4A)?`,
+    choices: ["128", "8", "32", "24"], ans: "A",
+    exp: "|kA| = kⁿ|A|, where n is the order. 4A multiplies EACH of the 3 rows by 4, so det(4A) = 4³ × 2 = 64 × 2 = 128. The common mistake is 4 × 2 = 8." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} A is invertible and det A = 4. What is det(A⁻¹)?`,
+    choices: ["1/4", "−4", "4", "1/16"], ans: "A",
+    exp: "Theorem 4.5: det(A⁻¹) = 1/det A = 1/4. Reason: A·A⁻¹ = I, so det A × det A⁻¹ = det I = 1." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} ${MATRIX_NOTE} Which matrix is NOT invertible?`,
+    choices: ["[1 2 3 ; 4 5 6 ; 7 8 9]", "[1 2 ; 3 4]", "[2 0 0 ; 0 1 0 ; 0 0 3]", "[1 1 ; 0 2]"], ans: "A",
+    exp: "A matrix is invertible exactly when its determinant is not 0. |1 2 3 ; 4 5 6 ; 7 8 9| = 1(45 − 48) − 2(36 − 42) + 3(32 − 35) = −3 + 12 − 9 = 0, so it is singular. The others have determinants −2, 6 and 2." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} ${MATRIX_NOTE} What is Adj(A) for A = [1 2 ; 3 4]?`,
+    choices: ["[4 −2 ; −3 1]", "[4 −3 ; −2 1]", "[−4 2 ; 3 −1]", "[1 −2 ; −3 4]"], ans: "A",
+    exp: "Cofactors: C₁₁ = 4, C₁₂ = −3, C₂₁ = −2, C₂₂ = 1. Adj(A) is the TRANSPOSE of the cofactor matrix: [4 −2 ; −3 1]. For any 2 × 2: swap the diagonal, change the sign of the other two. Then A⁻¹ = (1/|A|) Adj(A) = (1/−2)[4 −2 ; −3 1]." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} Use Cramer’s rule to solve x + y = 1, 2x + y = 5.`,
+    choices: ["x = 4, y = −3", "x = −4, y = 5", "x = 3, y = −2", "x = 2, y = −1"], ans: "A",
+    exp: "D = |1 1 ; 2 1| = 1 − 2 = −1. Dₓ = |1 1 ; 5 1| = 1 − 5 = −4, so x = −4/−1 = 4. D_y = |1 1 ; 2 5| = 5 − 2 = 3, so y = 3/−1 = −3. Check: 4 − 3 = 1 ✓, 8 − 3 = 5 ✓." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} You try Cramer’s rule and find D = 0. What does that tell you?`,
+    choices: ["There is no unique solution: either none or infinitely many", "The solution is x = y = z = 0", "There is exactly one solution", "You made an arithmetic mistake"], ans: "A",
+    exp: "Cramer’s rule divides by D, so it only works when D ≠ 0. When D = 0 the system has no solution or infinitely many. The book then uses elimination on the augmented matrix to find out which." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} When are the points (x₁, y₁), (x₂, y₂), (x₃, y₃) collinear (on one line)?`,
+    choices: ["When |x₁ y₁ 1 ; x₂ y₂ 1 ; x₃ y₃ 1| = 0", "When that determinant equals 1", "When that determinant is positive", "When x₁ + x₂ + x₃ = 0"], ans: "A",
+    exp: "½|det| is the area of the triangle the three points make. If they are on one line, that ‘triangle’ is flat and has area 0, so the determinant is 0." },
+  { d: "smath_u4", diff: "easy", type: "spr", prompt: `${BLANK} Adj(A) is the transpose of the ______ matrix.`,
+    ans: "cofactor", alt: ["cofactors"],
+    exp: "The cofactor matrix: replace every entry by its cofactor Cᵢⱼ, then transpose. Then A⁻¹ = (1/|A|) Adj(A)." },
+  { d: "smath_u4", diff: "easy", type: "spr", prompt: `${BLANK} The determinant of a triangular matrix is the ______ of its diagonal entries.`,
+    ans: "product", alt: [],
+    exp: "Theorem 4.2: for an upper or lower triangular matrix, |A| = a₁₁a₂₂…aₙₙ. Example: |2 1 3 ; 0 −1 4 ; 0 0 1| = 2 × (−1) × 1 = −2." },
+  { d: "smath_u4", diff: "easy", type: "spr", prompt: `${BLANK} The method x = Dₓ/D, y = D_y/D, z = D_z/D is called ______’s rule.`,
+    ans: "Cramer", alt: ["Cramers", "Cramer's"],
+    exp: "Cramer’s rule. Dₓ is D with its first column (the x-coefficients) replaced by the constants on the right-hand side; D_y and D_z replace the 2nd and 3rd columns." },
+  { d: "smath_u4", diff: "easy", type: "spr", prompt: `${MATRIX_NOTE} Find det [3 −2 ; 4 1].\n\n${NUM}`,
+    ans: "11", alt: [],
+    exp: "For a 2 × 2: ad − bc = (3)(1) − (−2)(4) = 3 + 8 = 11. Watch the double negative." },
+  { d: "smath_u4", diff: "hard", type: "spr", prompt: `${MATRIX_NOTE} Find det [2 1 3 ; 1 −2 0 ; −1 2 4].\n\n${NUM}`,
+    ans: "-20", alt: [],
+    exp: "Expand along row 2 (it has a 0): signs − + −. = −1·|1 3 ; 2 4| + (−2)·|2 3 ; −1 4| − 0 = −1(4 − 6) − 2(8 + 3) = 2 − 22 = −20." },
+  { d: "smath_u4", diff: "medium", type: "spr", prompt: `Find the area of the triangle with vertices P(1, 1), Q(1, 3) and R(4, 5).\n\n${NUM}`,
+    ans: "3", alt: [],
+    exp: "Area = ½ |det| of [1 1 1 ; 1 3 1 ; 4 5 1]. det = 1(3 − 5) − 1(1 − 4) + 1(5 − 12) = −2 + 3 − 7 = −6. Area = ½ × |−6| = 3 square units (an area is never negative)." },
+];
+
+/* ============================================================= UNIT 5 */
+
+const U5 = [
+  { d: "smath_u5", diff: "easy", type: "mc", prompt: `${MC} Which of these is a vector quantity?`,
+    choices: ["Velocity", "Mass", "Time", "Temperature"], ans: "A",
+    exp: "A vector has magnitude AND direction. Velocity (e.g. 60 km/h north-east) has both. Mass, time and temperature only have a size, so they are scalars." },
+  { d: "smath_u5", diff: "easy", type: "mc", prompt: `${MC} What is the vector PQ→ from P(1, 2) to Q(6, 7)?`,
+    choices: ["(5, 5)", "(7, 9)", "(−5, −5)", "(6, 7)"], ans: "A",
+    exp: "PQ→ = end − start = (6 − 1, 7 − 2) = (5, 5). Start minus end, (−5, −5), is QP→, which points the other way." },
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} What is the unit vector in the direction of v = (3, 4)?`,
+    choices: ["(3/5, 4/5)", "(3, 4)", "(1/3, 1/4)", "(4/5, 3/5)"], ans: "A",
+    exp: "|v| = √(3² + 4²) = √25 = 5. The unit vector is v̂ = v/|v| = (3/5, 4/5). It has length 1 and the same direction as v." },
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} If u · v = 0 for two non-zero vectors, what is the angle between them?`,
+    choices: ["90° (they are perpendicular)", "0° (same direction)", "180° (opposite directions)", "45°"], ans: "A",
+    exp: "u · v = |u||v| cos θ. The lengths are not 0, so cos θ = 0, which means θ = 90°. A zero dot product is the test for perpendicular (orthogonal) vectors." },
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} Which vector is parallel to u = 2i + j?`,
+    choices: ["−4i − 2j", "i − 2j", "2i − j", "i + 2j"], ans: "A",
+    exp: "Parallel means v = k u for some number k. −4i − 2j = −2(2i + j), so k = −2: parallel, pointing the opposite way. i − 2j is perpendicular to u (dot product 2 − 2 = 0)." },
+  { d: "smath_u5", diff: "easy", type: "mc", prompt: `${MC} What is i × j?`,
+    choices: ["k", "−k", "0", "1"], ans: "A",
+    exp: "i × j = k, j × k = i, k × i = j (going round the cycle i → j → k). Reversing the order gives the negative: j × i = −k. A cross product is a VECTOR, so it can’t be the number 1." },
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} How is u × v related to v × u?`,
+    choices: ["u × v = −(v × u)", "u × v = v × u", "u × v = 0 always", "u × v = (v × u)²"], ans: "A",
+    exp: "Theorem 5.6: the cross product is anti-commutative. Swapping the order flips the direction (right-hand rule), so u × v = −(v × u). The dot product, by contrast, is commutative." },
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} Are u = i + 5k and v = 10i + 3j − 2k orthogonal, parallel or neither?`,
+    choices: ["Orthogonal", "Parallel", "Neither", "They point in the same direction"], ans: "A",
+    exp: "u · v = (1)(10) + (0)(3) + (5)(−2) = 10 + 0 − 10 = 0, so they are orthogonal (perpendicular). Note u has no j part, so its j-component is 0." },
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} Which are parametric equations of the line through (1, 4) with direction vector (1, −2)?`,
+    choices: ["x = 1 + t, y = 4 − 2t", "x = 1 − 2t, y = 4 + t", "x = t, y = −2t", "x = 1 + 4t, y = 1 − 2t"], ans: "A",
+    exp: "r→ = r₀→ + t v gives (x, y) = (1, 4) + t(1, −2), so x = 1 + t and y = 4 − 2t. The point goes in the constant part; the direction is multiplied by t." },
+  { d: "smath_u5", diff: "easy", type: "spr", prompt: `${BLANK} A quantity that has only magnitude and no direction, such as mass or time, is called a ______.`,
+    ans: "scalar", alt: [],
+    exp: "A scalar. A vector has both magnitude and direction." },
+  { d: "smath_u5", diff: "easy", type: "spr", prompt: `${BLANK} u · v is called the dot product, and u × v is called the cross product or the ______ product.`,
+    ans: "vector", alt: [],
+    exp: "The vector product: u × v is a vector, perpendicular to both u and v. The dot product is the scalar product, because u · v is a number." },
+  { d: "smath_u5", diff: "medium", type: "spr", prompt: `${BLANK} |u × v| is the area of the ______ that has u and v as adjacent sides.`,
+    ans: "parallelogram", alt: [],
+    exp: "The parallelogram (Theorem 5.7). Half of it, ½|u × v|, is the area of the triangle with sides u and v." },
+  { d: "smath_u5", diff: "easy", type: "spr", prompt: `Find (5i + 3j) · (7i − 2j).\n\n${NUM}`,
+    ans: "29", alt: [],
+    exp: "Multiply matching components and add: (5)(7) + (3)(−2) = 35 − 6 = 29. The dot product is a number, not a vector." },
+  { d: "smath_u5", diff: "easy", type: "spr", prompt: `Find |2i − 3j + 6k|.\n\n${NUM}`,
+    ans: "7", alt: [],
+    exp: "|v| = √(x² + y² + z²) = √(4 + 9 + 36) = √49 = 7." },
+  { d: "smath_u5", diff: "medium", type: "spr", prompt: `A force of 8 N pulls an object 50 m. The angle between the force and the motion is 60°. How much work is done, in joules?\n\n${NUM}`,
+    ans: "200", alt: [],
+    exp: "W = F · d = |F||d| cos θ = 8 × 50 × cos 60° = 400 × ½ = 200 J. Only the part of the force along the motion does work." },
+];
+
 /* ============================================================= FINAL */
 
 const FINAL = [
-  // ---- Unit 1
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} What are the domain and range of f(x) = x^(−1/3)?`,
-    choices: ["Dom = ℝ \\ {0}, Ran = ℝ \\ {0}", "Dom = (0, ∞), Ran = (0, ∞)", "Dom = ℝ, Ran = ℝ", "Dom = ℝ \\ {0}, Ran = (0, ∞)"], ans: "A",
-    exp: "x^(−1/3) = 1/∛x. A cube root accepts negative numbers, so only x = 0 is excluded. The output can be any non-zero number, positive or negative. This is the book’s case n odd." },
-  { d: "smath_u1", diff: "easy", type: "mc", prompt: `${MC} What is the range of f(x) = |x| + 1?`,
-    choices: ["[1, ∞)", "[0, ∞)", "(1, ∞)", "ℝ"], ans: "A",
-    exp: "|x| ≥ 0, with smallest value 0 at x = 0. Adding 1 shifts the whole V-shaped graph up by 1, so the smallest value is 1 and Ran = [1, ∞)." },
-  { d: "smath_u1", diff: "hard", type: "mc", prompt: `${MC} What is the solution set of ⌊1 + ⌊x⌋⌋ = 5?`,
-    choices: ["[4, 5)", "[5, 6)", "[4, 5]", "{4}"], ans: "A",
-    exp: "⌊x⌋ is already an integer, so 1 + ⌊x⌋ is an integer and the outer brackets change nothing: 1 + ⌊x⌋ = 5, so ⌊x⌋ = 4. That means 4 ≤ x < 5: [4, 5)." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} R = {(1, 0), (2, 2), (3, 2), (4, 5)}. Which statement is true?`,
-    choices: ["R is a function, but R⁻¹ is not", "R and R⁻¹ are both functions", "Neither R nor R⁻¹ is a function", "R⁻¹ is a function, but R is not"], ans: "A",
-    exp: "Every first component in R appears once, so R is a function. R⁻¹ = {(0, 1), (2, 2), (2, 3), (5, 4)}: now 2 is paired with both 2 and 3, so R⁻¹ is not a function." },
-  { d: "smath_u1", diff: "medium", type: "mc", prompt: `${MC} Why does f(x) = x² − 4 (domain ℝ) have no inverse function?`,
-    choices: ["Because f(−2) = f(2), so two inputs give the same output", "Because f has no y-intercept", "Because the range of f is ℝ", "Because f(0) is negative"], ans: "A",
-    exp: "For the inverse to be a function, every output must come from only one input. f(−2) = 0 = f(2), so f⁻¹(0) would have to be both −2 and 2. A horizontal line meets the parabola twice." },
-  { d: "smath_u1", diff: "easy", type: "spr", prompt: `${BLANK} In the composition g∘f, the function that is applied FIRST is ______. (Type one letter.)`,
-    ans: "f", alt: [],
-    exp: "(g∘f)(x) = g(f(x)): f acts on x first, then g acts on the result. Read it from right to left." },
-  { d: "smath_u1", diff: "easy", type: "spr", prompt: `${BLANK} |x| is called the modulus function, or the ______ value function.`,
-    ans: "absolute", alt: [],
-    exp: "The absolute value function. |x| is the distance of x from 0, so it is never negative: Ran = [0, ∞)." },
-  { d: "smath_u1", diff: "medium", type: "spr", prompt: `Solve |2x + 6| = 10. Type the SUM of the two solutions.\n\n${NUM}`,
-    ans: "-6", alt: [],
-    exp: "|y| = 10 means y = 10 or y = −10. 2x + 6 = 10 gives x = 2. 2x + 6 = −10 gives x = −8. The sum is 2 + (−8) = −6." },
-  { d: "smath_u1", diff: "hard", type: "spr", prompt: `In a closed economy E = C + I + G and, at equilibrium, E = Y. If C = 15 + 0.90Y, I = 20 + 0.05Y and G = 25, find the equilibrium income Y.\n\n${NUM}`,
-    ans: "1200", alt: [],
-    exp: "Y = (15 + 0.90Y) + (20 + 0.05Y) + 25 = 60 + 0.95Y. So Y − 0.95Y = 60, 0.05Y = 60 and Y = 1200. (Then C = 1095 and I = 80.)" },
-  { d: "smath_u1", diff: "easy", type: "spr", prompt: `If f(x) = 2 − 3 sgn x, find f(−3).\n\n${NUM}`,
-    ans: "5", alt: [],
-    exp: "−3 is negative, so sgn(−3) = −1. f(−3) = 2 − 3(−1) = 2 + 3 = 5." },
   // ---- Unit 2
   { d: "smath_u2", diff: "medium", type: "mc", prompt: `${MC} What is the horizontal asymptote of f(x) = (4x² − 1)/(2x² + 3)?`,
     choices: ["y = 2", "y = 4", "y = 0", "y = −1/3"], ans: "A",
@@ -223,9 +243,6 @@ const FINAL = [
   { d: "smath_u2", diff: "hard", type: "mc", prompt: `${MC} Which is true about f(x) = (x³ + x² + x + 1)/(x + 2)?`,
     choices: ["It has the vertical asymptote x = −2 and no horizontal or oblique asymptote", "It has the horizontal asymptote y = 1", "It has an oblique asymptote", "It has no asymptotes at all"], ans: "A",
     exp: "x = −2 makes the bottom 0 but not the top (−8 + 4 − 2 + 1 = −5), so x = −2 is a VA. The top’s degree (3) is two more than the bottom’s (1), so there is no horizontal or oblique asymptote." },
-  { d: "smath_u2", diff: "easy", type: "mc", prompt: `${MC} What is the domain of (5x + 9)/(x² + 1)?`,
-    choices: ["ℝ", "{x ∈ ℝ : x ≠ 1 and x ≠ −1}", "{x ∈ ℝ : x ≠ −9/5}", "{x ∈ ℝ : x ≠ −1}"], ans: "A",
-    exp: "x² + 1 is at least 1 for every real x, so it is never 0. Nothing is excluded: the domain is all of ℝ." },
   { d: "smath_u2", diff: "medium", type: "mc", prompt: `${MC} What is the solution set of x + 4/(x + 3) = 2?`,
     choices: ["{1, −2}", "{−1, 2}", "{1}", "{−2}"], ans: "A",
     exp: "Multiply by (x + 3), with x ≠ −3: x(x + 3) + 4 = 2(x + 3), so x² + 3x + 4 = 2x + 6 and x² + x − 2 = 0. This factors as (x + 2)(x − 1) = 0, so x = −2 or x = 1. Neither is −3, so both are kept." },
@@ -235,9 +252,6 @@ const FINAL = [
   { d: "smath_u2", diff: "easy", type: "spr", prompt: `The ratio of boys to girls in a school is 4 : 5, and there are 1260 students. How many boys are there?\n\n${NUM}`,
     ans: "560", alt: [],
     exp: "4 + 5 = 9 parts, so one part = 1260 ÷ 9 = 140 students. Boys = 4 × 140 = 560 (and girls = 5 × 140 = 700)." },
-  { d: "smath_u2", diff: "medium", type: "spr", prompt: `A plants 50 bulbs in 2 hours and B plants 45 bulbs in 3 hours. Working together, how many hours do they need to plant 160 bulbs?\n\n${NUM}`,
-    ans: "4", alt: [],
-    exp: "Rates: A = 50 ÷ 2 = 25 bulbs/h, and B = 45 ÷ 3 = 15 bulbs/h. Together, 40 bulbs/h. Time = 160 ÷ 40 = 4 hours." },
   { d: "smath_u2", diff: "medium", type: "spr", prompt: `The concentration of a tank is C(t) = (5 + t)/(100 + 10t). Find C(10).\n\n${NUM}`,
     ans: "0.075", alt: ["3/40", "tol:0.01"],
     exp: "C(10) = (5 + 10)/(100 + 100) = 15/200 = 0.075." },
@@ -251,12 +265,6 @@ const FINAL = [
   { d: "smath_u3", diff: "medium", type: "mc", prompt: `${MC} How many solutions does the system x + 2y = 3, 3x + 6y = 9 have?`,
     choices: ["Infinitely many", "Exactly one", "None", "Exactly two"], ans: "A",
     exp: "The second equation is exactly 3 times the first, so they are the same line. R₂ → R₂ − 3R₁ gives 0 = 0, and every point on x + 2y = 3 is a solution." },
-  { d: "smath_u3", diff: "medium", type: "mc", prompt: `${MC} If A and B are invertible matrices of the same size, what is (AB)⁻¹?`,
-    choices: ["B⁻¹A⁻¹", "A⁻¹B⁻¹", "AB", "BA"], ans: "A",
-    exp: "Reverse the order: (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = I. Think of shoes and socks: put socks on then shoes, and you take off shoes first." },
-  { d: "smath_u3", diff: "medium", type: "mc", prompt: `${MC} ${MATRIX_NOTE} Which matrix is upper triangular?`,
-    choices: ["[−1 2 −1 ; 0 0 0 ; 0 0 5]", "[1 0 0 ; −2 0 0 ; 4 2 −5]", "[0 2 ; −2 0]", "[1 2 ; 2 1]"], ans: "A",
-    exp: "Upper triangular means every entry BELOW the main diagonal is 0 (aᵢⱼ = 0 when i > j). Under the diagonal of [−1 2 −1 ; 0 0 0 ; 0 0 5] are 0, 0, 0 ✓. [1 0 0 ; −2 0 0 ; 4 2 −5] is lower triangular." },
   { d: "smath_u3", diff: "hard", type: "mc", prompt: `${MC} A is a 3 × 2 matrix and B is an m × n matrix. For which m and n are BOTH AB and BA defined?`,
     choices: ["m = 2 and n = 3", "m = 3 and n = 2", "m = 2 and n = 2", "m = 3 and n = 3"], ans: "A",
     exp: "AB = (3 × 2)(m × n) needs m = 2. BA = (m × n)(3 × 2) needs n = 3. So B must be 2 × 3." },
@@ -272,11 +280,83 @@ const FINAL = [
   { d: "smath_u3", diff: "hard", type: "spr", prompt: `In a triangle, the smallest angle is 10° more than half the largest, and the middle angle is 12° more than the smallest. Find the LARGEST angle in degrees.\n\n${NUM}`,
     ans: "74", alt: [],
     exp: "Let the angles be x (smallest), y (middle), z (largest). x = 10 + z/2, y = x + 12, and x + y + z = 180. Substitute: (10 + z/2) + (22 + z/2) + z = 180, so 2z + 32 = 180 and z = 74°. Then x = 47° and y = 59°." },
+  // ---- Unit 4
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} A is a 2 × 2 matrix with det A = −2. What is det(3A)?`,
+    choices: ["−18", "−6", "18", "−9"], ans: "A",
+    exp: "|kA| = kⁿ|A| with n = 2: det(3A) = 3² × (−2) = 9 × (−2) = −18. Multiplying the matrix by 3 multiplies EACH of its 2 rows by 3." },
+  { d: "smath_u4", diff: "easy", type: "mc", prompt: `${MC} ${MATRIX_NOTE} What is det [2 1 3 ; 0 −1 4 ; 0 0 1]?`,
+    choices: ["−2", "2", "0", "8"], ans: "A",
+    exp: "It is upper triangular (zeros below the diagonal), so the determinant is the product of the diagonal: 2 × (−1) × 1 = −2. No expansion needed." },
+  { d: "smath_u4", diff: "medium", type: "mc", prompt: `${MC} In Cramer’s rule for a 3 × 3 system, how is Dₓ formed?`,
+    choices: ["Replace the first column of D by the constants", "Replace the first row of D by the constants", "Delete the first row and column of D", "Multiply D by x"], ans: "A",
+    exp: "Column 1 of D holds the x-coefficients. Replace that COLUMN with the right-hand-side constants to get Dₓ; then x = Dₓ/D. D_y replaces column 2, D_z column 3." },
+  { d: "smath_u4", diff: "easy", type: "spr", prompt: `${BLANK} Mᵢⱼ, the determinant left after crossing out row i and column j, is called the ______ of aᵢⱼ.`,
+    ans: "minor", alt: [],
+    exp: "The minor. Attach the checkerboard sign and you get the cofactor: Cᵢⱼ = (−1)^(i+j) Mᵢⱼ." },
+  { d: "smath_u4", diff: "hard", type: "spr", prompt: `A and B are 3 × 3 matrices with det A = 4 and det B = 5. Find det(2ABᵗ).
+
+${NUM}`,
+    ans: "160", alt: [],
+    exp: "det(2ABᵗ) = 2³ × det A × det Bᵗ = 8 × 4 × 5 = 160. Use |kA| = kⁿ|A| (n = 3), det(AB) = det A·det B, and det Bᵗ = det B." },
+  { d: "smath_u4", diff: "medium", type: "spr", prompt: `${MATRIX_NOTE} Find x if det [1 x ; 2 x+1] = 0.
+
+${NUM}`,
+    ans: "1", alt: [],
+    exp: "det = (1)(x + 1) − (x)(2) = x + 1 − 2x = 1 − x. Setting 1 − x = 0 gives x = 1. (Check: [1 1 ; 2 2] has det 2 − 2 = 0 ✓.)" },
+  { d: "smath_u4", diff: "hard", type: "spr", prompt: `Use Cramer’s rule: 2x + 3y − 5z = 1, x + y − z = 2, 2y + z = 8. What is y?
+
+${NUM}`,
+    ans: "3", alt: [],
+    exp: "D = |2 3 −5 ; 1 1 −1 ; 0 2 1| = −7 and D_y = |2 1 −5 ; 1 2 −1 ; 0 8 1| = −21, so y = −21/−7 = 3. (Full solution x = 1, y = 3, z = 2. Check in the 3rd equation: 2(3) + 2 = 8 ✓.)" },
+  { d: "smath_u4", diff: "medium", type: "spr", prompt: `Find the area of the triangle with vertices (−3, 0), (0, 3) and (1, 1).
+
+${NUM}`,
+    ans: "9/2", alt: ["4.5", "tol:0.01"],
+    exp: "det [−3 0 1 ; 0 3 1 ; 1 1 1] = −3(3 − 1) − 0 + 1(0 − 3) = −6 − 3 = −9. Area = ½ × |−9| = 4.5 square units." },
+  // ---- Unit 5
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} What is cos θ for the angle between u = 2i + 3j and v = −2i + 3j?`,
+    choices: ["5/13", "−5/13", "13/5", "0"], ans: "A",
+    exp: "cos θ = u · v / (|u||v|). u · v = −4 + 9 = 5. |u| = |v| = √13. So cos θ = 5/(√13 × √13) = 5/13." },
+  { d: "smath_u5", diff: "easy", type: "mc", prompt: `${MC} For any vector u, what is u × u?`,
+    choices: ["The zero vector 0", "|u|²", "u", "1"], ans: "A",
+    exp: "u × u = 0: the angle between u and itself is 0, and |u × v| = |u||v| sin θ with sin 0 = 0. (Do not mix it up with u · u = |u|², which is a number.)" },
+  { d: "smath_u5", diff: "medium", type: "mc", prompt: `${MC} What is the equation of the circle with centre (2, 3) and radius 4?`,
+    choices: ["x² + y² − 4x − 6y − 3 = 0", "x² + y² + 4x + 6y − 3 = 0", "x² + y² − 4x − 6y − 16 = 0", "x² + y² − 2x − 3y − 4 = 0"], ans: "A",
+    exp: "(x − 2)² + (y − 3)² = 16 expands to x² − 4x + 4 + y² − 6y + 9 = 16, so x² + y² − 4x − 6y − 3 = 0. Using the book’s form: A = −2x₀ = −4, B = −2y₀ = −6, C = x₀² + y₀² − r² = 4 + 9 − 16 = −3." },
+  { d: "smath_u5", diff: "easy", type: "spr", prompt: `${BLANK} Two vectors whose dot product is 0 are called ______ (perpendicular).`,
+    ans: "orthogonal", alt: ["perpendicular"],
+    exp: "Orthogonal (perpendicular). The angle between them is 90°, and u · v = |u||v| cos 90° = 0." },
+  { d: "smath_u5", diff: "medium", type: "spr", prompt: `Find the area of the parallelogram with adjacent sides 3i + j and 2i + 3j.
+
+${NUM}`,
+    ans: "7", alt: [],
+    exp: "Area = |u × v|. With z = 0: u × v = (3·3 − 1·2)k = 7k, so the area is 7 square units." },
+  { d: "smath_u5", diff: "medium", type: "spr", prompt: `A force F = 5i − 3j + 3k moves an object from P(1, 1, 1) to Q(9, 4, 7). Find the work done, W = F · PQ→.
+
+${NUM}`,
+    ans: "49", alt: [],
+    exp: "PQ→ = (9 − 1, 4 − 1, 7 − 1) = (8, 3, 6). W = F · PQ→ = 5(8) + (−3)(3) + 3(6) = 40 − 9 + 18 = 49." },
+  { d: "smath_u5", diff: "medium", type: "spr", prompt: `Find k so that (k, 2) and (3, −6) are perpendicular.
+
+${NUM}`,
+    ans: "4", alt: [],
+    exp: "Perpendicular means the dot product is 0: 3k + (2)(−6) = 0, so 3k = 12 and k = 4." },
+  { d: "smath_u5", diff: "hard", type: "spr", prompt: `Find the area of the triangle with vertices A(−1, 2), B(4, −1) and C(8, 7).
+
+${NUM}`,
+    ans: "26", alt: [],
+    exp: "AB→ = (5, −3) and AC→ = (9, 5). AB→ × AC→ = (5·5 − (−3)·9)k = (25 + 27)k = 52k. Area = ½ × 52 = 26 square units." },
 ];
 
 export const MATH_QUIZZES = [
-  { slug: "math-g11-quiz-u1", title: "Unit 1 quiz · Relations and functions", subtitle: "15 questions · choice, fill-in, calculation", sort: 211, minutes: 30, questions: U1 },
   { slug: "math-g11-quiz-u2", title: "Unit 2 quiz · Rational expressions and functions", subtitle: "15 questions · choice, fill-in, calculation", sort: 212, minutes: 30, questions: U2 },
   { slug: "math-g11-quiz-u3", title: "Unit 3 quiz · Matrices", subtitle: "15 questions · choice, fill-in, calculation", sort: 213, minutes: 30, questions: U3 },
-  { slug: "math-g11-final", title: "Final practice exam · Units 1–3", subtitle: "30 questions · all three units", sort: 214, minutes: 60, questions: FINAL },
+  { slug: "math-g11-quiz-u4", title: "Unit 4 quiz · Determinants", subtitle: "15 questions · choice, fill-in, calculation", sort: 215, minutes: 30, questions: U4 },
+  { slug: "math-g11-quiz-u5", title: "Unit 5 quiz · Vectors", subtitle: "15 questions · choice, fill-in, calculation", sort: 216, minutes: 30, questions: U5 },
+  { slug: "math-g11-final-u2-5", title: "Final practice exam · Units 2–5", subtitle: "32 questions · all four units", sort: 217, minutes: 64, questions: FINAL },
 ];
+
+// Retired on 25 Dec 2026: her maths final covers Units 2–5, not 1–3. The
+// build emits SQL that deletes these (or unpublishes them if attempted).
+export const RETIRED_SLUGS = ["math-g11-quiz-u1", "math-g11-final"];
+export const RETIRED_DOMAINS = ["smath_u1"];
